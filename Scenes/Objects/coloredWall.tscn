@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://yjthn3dxxc26"]
+
+[ext_resource type="Script" uid="uid://k236yl08vcue" path="res://Scripts/coloredWall.gd" id="1_bwvoq"]
+[ext_resource type="PackedScene" uid="uid://cplb67h0ux8pm" path="res://Scenes/colorComponent.tscn" id="1_q2uls"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bwvoq"]
+size = Vector2(64, 64)
+
+[node name="ColoredWall" type="StaticBody2D" unique_id=522917431]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_bwvoq")
+
+[node name="border" type="Polygon2D" parent="." unique_id=1249826259]
+polygon = PackedVector2Array(-32, 32, 32, 32, 32, -32, -32, -32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1125291985]
+shape = SubResource("RectangleShape2D_bwvoq")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1549983551]
+
+[node name="Polygon2D" type="Polygon2D" parent="Sprite2D" unique_id=113807201]
+modulate = Color(1, 1, 1, 0.6784314)
+color = Color(1, 0.2901961, 1, 1)
+polygon = PackedVector2Array(-28, -28, 28, -28, 28, 28, -28, 28)
+
+[node name="ColorComponent" parent="." unique_id=1409592420 node_paths=PackedStringArray("spriteToModulate") instance=ExtResource("1_q2uls")]
+spriteToModulate = NodePath("../Sprite2D")
+
+[connection signal="colorChanged" from="ColorComponent" to="." method="toggleWallColor"]

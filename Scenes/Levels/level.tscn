@@ -1,0 +1,162 @@
+[gd_scene format=3 uid="uid://cekye7tjpaara"]
+
+[ext_resource type="Script" uid="uid://cxpdux87qh5h0" path="res://Scripts/level.gd" id="1_mbine"]
+[ext_resource type="TileSet" uid="uid://bt8oxrk457g5k" path="res://Resources/level.tres" id="2_6mpvv"]
+[ext_resource type="PackedScene" uid="uid://bktaa811d4jpj" path="res://Scenes/playerBall.tscn" id="2_lsht4"]
+[ext_resource type="PackedScene" uid="uid://ykc06yo0x87f" path="res://Scenes/Objects/launchPad.tscn" id="3_fr46g"]
+[ext_resource type="Texture2D" uid="uid://bmbckansudk2h" path="res://Assets/Sprites/whiteCircle.png" id="5_rv5g2"]
+[ext_resource type="Texture2D" uid="uid://yykwe6ru318g" path="res://Assets/Sprites/rim.png" id="6_lhx7y"]
+[ext_resource type="AudioStream" uid="uid://dpiso0wa4rmw5" path="res://Assets/Audio/collectCoin.wav" id="7_lhx7y"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_i5435"]
+radius = 32.0
+
+[sub_resource type="Animation" id="Animation_rv5g2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("inner:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.5, 0.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("outer:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.5, 0.5)]
+}
+
+[sub_resource type="Animation" id="Animation_lhx7y"]
+resource_name = "shrink"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("inner:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.4, 0.4), Vector2(0.6, 0.6)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("outer:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.4, 0.4), Vector2(0.6, 0.6)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_i5435"]
+_data = {
+&"RESET": SubResource("Animation_rv5g2"),
+&"shrink": SubResource("Animation_lhx7y")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jbixu"]
+radius = 32.0
+
+[node name="level" type="Node2D" unique_id=2145676655]
+script = ExtResource("1_mbine")
+
+[node name="bg" type="Polygon2D" parent="." unique_id=1599257600]
+color = Color(0.1956236, 2.7651116e-05, 0.19715792, 1)
+polygon = PackedVector2Array(0, 0, 1280, 0, 1280, 768, 0, 768)
+metadata/_edit_lock_ = true
+
+[node name="back" type="TileMapLayer" parent="." unique_id=1900186725]
+tile_set = ExtResource("2_6mpvv")
+metadata/_edit_lock_ = true
+
+[node name="gravityIndicator" type="Polygon2D" parent="." unique_id=1168264915]
+visible = false
+position = Vector2(576, 352)
+color = Color(0.30892998, 6.497651e-05, 0.3093859, 1)
+polygon = PackedVector2Array(-32, -32, -32, 32, 96, 32, 96, 96, 192, 0, 96, -96, 96, -32)
+
+[node name="coin" type="Area2D" parent="." unique_id=1886480067]
+position = Vector2(608, 128)
+
+[node name="inner" type="Sprite2D" parent="coin" unique_id=43029882]
+modulate = Color(1, 1, 0, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_rv5g2")
+
+[node name="outer" type="Sprite2D" parent="coin" unique_id=847167849]
+modulate = Color(0.6529439, 0.5498739, 1.92523e-07, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_lhx7y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="coin" unique_id=296103650]
+visible = false
+shape = SubResource("CircleShape2D_i5435")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="coin" unique_id=1905541991]
+libraries/ = SubResource("AnimationLibrary_i5435")
+autoplay = &"shrink"
+
+[node name="win" type="Area2D" parent="." unique_id=1920595784]
+position = Vector2(992, 384)
+
+[node name="inner" type="Sprite2D" parent="win" unique_id=631299193]
+modulate = Color(0, 0.654902, 0, 1)
+texture = ExtResource("5_rv5g2")
+
+[node name="rim" type="Sprite2D" parent="win" unique_id=1972134352]
+modulate = Color(1, 0.8352941, 0.12941177, 1)
+texture = ExtResource("6_lhx7y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="win" unique_id=1861154134]
+shape = SubResource("CircleShape2D_jbixu")
+
+[node name="circularAreas" type="Node2D" parent="." unique_id=900076649]
+metadata/_edit_lock_ = true
+
+[node name="rectangularAreas" type="Node2D" parent="." unique_id=280473054]
+metadata/_edit_lock_ = true
+
+[node name="coloredWalls" type="Node2D" parent="." unique_id=1058212111]
+metadata/_edit_lock_ = true
+
+[node name="spikes" type="Node2D" parent="." unique_id=639782021]
+metadata/_edit_lock_ = true
+
+[node name="colorSwitches" type="Node2D" parent="." unique_id=51370207]
+metadata/_edit_lock_ = true
+
+[node name="launchPads" type="Node2D" parent="." unique_id=148384006]
+
+[node name="initialLaunchPad" parent="launchPads" unique_id=919345923 instance=ExtResource("3_fr46g")]
+position = Vector2(288, 384)
+
+[node name="playerBall" parent="." unique_id=1332774776 instance=ExtResource("2_lsht4")]
+position = Vector2(288, 384)
+
+[node name="front" type="TileMapLayer" parent="." unique_id=1381394269]
+tile_set = ExtResource("2_6mpvv")
+metadata/_edit_lock_ = true
+
+[node name="collectCoin" type="AudioStreamPlayer" parent="." unique_id=174812509]
+stream = ExtResource("7_lhx7y")
+
+[connection signal="body_entered" from="coin" to="." method="_on_coin_body_entered"]
+[connection signal="body_entered" from="win" to="." method="_on_win_body_entered"]

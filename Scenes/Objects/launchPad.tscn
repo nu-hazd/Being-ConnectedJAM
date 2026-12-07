@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://ykc06yo0x87f"]
+
+[ext_resource type="Script" uid="uid://buc4vb4h35vx3" path="res://Scripts/launcPad.gd" id="1_vimrd"]
+[ext_resource type="Texture2D" uid="uid://yykwe6ru318g" path="res://Assets/Sprites/rim.png" id="2_87ai5"]
+[ext_resource type="Texture2D" uid="uid://dfjjuicfyydhx" path="res://Assets/Sprites/inner.png" id="3_twf3n"]
+[ext_resource type="AudioStream" uid="uid://dw03rhsvombuo" path="res://Assets/Audio/launch.wav" id="4_slthb"]
+[ext_resource type="PackedScene" uid="uid://cplb67h0ux8pm" path="res://Scenes/colorComponent.tscn" id="4_wj7y7"]
+[ext_resource type="AudioStream" uid="uid://dxlyfjn7snlkj" path="res://Assets/Audio/dock.wav" id="5_giw0k"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wj7y7"]
+radius = 16.03122
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vimrd"]
+radius = 32.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_slthb"]
+radius = 32.0
+
+[node name="launchPad" type="Area2D" unique_id=919345923]
+collision_layer = 0
+script = ExtResource("1_vimrd")
+
+[node name="Line2D" type="Line2D" parent="." unique_id=952227721]
+points = PackedVector2Array(0, 0, 0, 0)
+width = 5.0
+
+[node name="rim" type="Sprite2D" parent="." unique_id=1776938906]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_87ai5")
+
+[node name="inner" type="Sprite2D" parent="." unique_id=1825395437]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_twf3n")
+
+[node name="dockRange" type="Area2D" parent="." unique_id=955216490]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="dockRange" unique_id=33378748]
+shape = SubResource("CircleShape2D_wj7y7")
+debug_color = Color(0.85490197, 0.36862746, 0, 0.27058825)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=640050474]
+shape = SubResource("CircleShape2D_vimrd")
+
+[node name="launch" type="AudioStreamPlayer2D" parent="." unique_id=458194800]
+stream = ExtResource("4_slthb")
+
+[node name="dock" type="AudioStreamPlayer2D" parent="." unique_id=1686465831]
+stream = ExtResource("5_giw0k")
+volume_db = -20.0
+pitch_scale = 0.9
+
+[node name="ColorComponent" parent="." unique_id=1409592420 node_paths=PackedStringArray("spriteToModulate") instance=ExtResource("4_wj7y7")]
+spriteToModulate = NodePath("../rim")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="ColorComponent" unique_id=2123641917]
+shape = SubResource("CircleShape2D_slthb")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
+[connection signal="body_entered" from="dockRange" to="." method="_on_dock_range_body_entered"]
+[connection signal="body_exited" from="dockRange" to="." method="_on_dock_range_body_exited"]

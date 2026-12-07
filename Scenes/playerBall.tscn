@@ -3,23 +3,240 @@
 [ext_resource type="Script" uid="uid://hvpcsuss0v06" path="res://Scripts/playerBall.gd" id="1_t7ylc"]
 [ext_resource type="Texture2D" uid="uid://bmbckansudk2h" path="res://Assets/Sprites/whiteCircle.png" id="2_0oumt"]
 [ext_resource type="PackedScene" uid="uid://cplb67h0ux8pm" path="res://Scenes/colorComponent.tscn" id="3_0oumt"]
+[ext_resource type="AudioStream" uid="uid://bov6uf770p5if" path="res://Assets/Audio/bounce.wav" id="4_utudc"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_utudc"]
+friction = 0.0
 bounce = 1.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_mkki3"]
-radius = 32.0
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0oumt"]
+radius = 25.298222
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0oumt"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0oumt"]
+bg_color = Color(0.5963156, 0.0037280153, 0.9401583, 1)
+
+[sub_resource type="Animation" id="Animation_utudc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("lose:emitting")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:freeze")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:linear_velocity")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:self_modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("win:emitting")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_0oumt"]
+resource_name = "lose"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("lose:emitting")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:freeze")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.05),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:linear_velocity")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:self_modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.05),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [false],
+"method": &"set_process_input"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_mkki3"]
+resource_name = "win"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:freeze")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.05),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:linear_velocity")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:self_modulate:a")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.05),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [false],
+"method": &"set_process_input"
+}]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("win:emitting")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_utudc"]
+_data = {
+&"RESET": SubResource("Animation_utudc"),
+&"lose": SubResource("Animation_0oumt"),
+&"win": SubResource("Animation_mkki3")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_utudc"]
+radius = 17.0
 
 [node name="playerBall" type="RigidBody2D" unique_id=1332774776]
 physics_material_override = SubResource("PhysicsMaterial_utudc")
 gravity_scale = 0.0
+lock_rotation = true
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
 linear_damp_mode = 1
 linear_damp = 0.1
 script = ExtResource("1_t7ylc")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1294795862]
 modulate = Color(0.7328676, 0.11539487, 0.35630694, 1)
-scale = Vector2(0.5, 0.5)
+scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_0oumt")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1882641083]
@@ -28,4 +245,66 @@ shape = SubResource("CircleShape2D_mkki3")
 [node name="ColorComponent" parent="." unique_id=1298953058 node_paths=PackedStringArray("spriteToModulate") instance=ExtResource("3_0oumt")]
 spriteToModulate = NodePath("../Sprite2D")
 
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ColorComponent" unique_id=1573849943]
+shape = SubResource("CircleShape2D_0oumt")
+
+[node name="lines" type="Node2D" parent="." unique_id=770221024]
+
+[node name="recharge" type="ProgressBar" parent="." unique_id=778085701]
+offset_left = -20.0
+offset_top = 20.0
+offset_right = 20.0
+offset_bottom = 25.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_styles/background = SubResource("StyleBoxEmpty_0oumt")
+theme_override_styles/fill = SubResource("StyleBoxFlat_0oumt")
+max_value = 1.0
+value = 1.0
+show_percentage = false
+
+[node name="anims" type="AnimationPlayer" parent="." unique_id=586206503]
+libraries/ = SubResource("AnimationLibrary_utudc")
+
+[node name="lose" type="CPUParticles2D" parent="." unique_id=1792814969]
+emitting = false
+amount = 40
+one_shot = true
+explosiveness = 0.33
+randomness = 0.33
+lifetime_randomness = 0.25
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 25.0
+initial_velocity_max = 100.0
+scale_amount_min = 4.0
+scale_amount_max = 4.0
+color = Color(0.28671518, 5.5350363e-05, 0.28671306, 1)
+
+[node name="win" type="CPUParticles2D" parent="." unique_id=1630864410]
+emitting = false
+amount = 40
+one_shot = true
+explosiveness = 0.33
+randomness = 0.33
+lifetime_randomness = 0.25
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 25.0
+initial_velocity_max = 100.0
+scale_amount_min = 4.0
+scale_amount_max = 4.0
+color = Color(0.28627452, 1, 0.28627452, 1)
+
+[node name="bounce" type="AudioStreamPlayer2D" parent="." unique_id=1915861345]
+stream = ExtResource("4_utudc")
+
+[node name="soundPlaydetect" type="Area2D" parent="." unique_id=1987574680]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="soundPlaydetect" unique_id=763897736]
+shape = SubResource("CircleShape2D_utudc")
+
+[connection signal="area_entered" from="ColorComponent" to="." method="_on_color_component_area_entered"]
+[connection signal="area_exited" from="ColorComponent" to="." method="_on_color_component_area_exited"]
 [connection signal="colorChanged" from="ColorComponent" to="." method="colorChanged"]
+[connection signal="body_entered" from="soundPlaydetect" to="." method="_on_sound_playdetect_body_entered"]

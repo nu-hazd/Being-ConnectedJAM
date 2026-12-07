@@ -1,9 +1,301 @@
 [gd_scene format=3 uid="uid://ngcedifjxt8v"]
 
-[node name="MainMenu" type="Control" unique_id=1834615682]
+[ext_resource type="Script" uid="uid://c7pjufjafmxjj" path="res://Scripts/mainMenu.gd" id="1_o0db6"]
+[ext_resource type="AudioStream" uid="uid://bgpn34gt1jf0u" path="res://Assets/Audio/bottunHover.wav" id="2_8be4d"]
+[ext_resource type="AudioStream" uid="uid://dl14j1hflueya" path="res://Assets/Audio/levelSelect.wav" id="3_j4tit"]
+[ext_resource type="AudioStream" uid="uid://bkh0ls08h0eq3" path="res://Assets/Audio/buttonPress.wav" id="3_pr0b3"]
+
+[sub_resource type="Gradient" id="Gradient_vp1mg"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.73333335, 0.11372549, 0.35686275, 1, 0.43137255, 0, 0.44313726, 1, 0.14117648, 0.14117648, 0.5647059, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_o0db6"]
+gradient = SubResource("Gradient_vp1mg")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_utgyo"]
+bg_color = Color(0, 0, 0, 0.77254903)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8kx52"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8be4d"]
+bg_color = Color(0.18837145, 0.18837145, 0.18837145, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1ep5l"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pr0b3"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j4tit"]
+bg_color = Color(0.4045111, 0.40451115, 0.4045111, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Animation" id="Animation_twuxq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VBoxContainer/title:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_mf73b"]
+resource_name = "text"
+length = 2.0
+loop_mode = 2
+step = 1.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VBoxContainer/title:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0.14117648, 0.14117648, 0.5647059, 1), Color(0.43137255, 0, 0.44313726, 1), Color(0.73333335, 0.11372549, 0.35686275, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_h8tn6"]
+_data = {
+&"RESET": SubResource("Animation_twuxq"),
+&"text": SubResource("Animation_mf73b")
+}
+
+[node name="MainMenu" type="Control" unique_id=1834615682 node_paths=PackedStringArray("initialControl")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_o0db6")
+initialControl = NodePath("VBoxContainer/mainPanel/buttons")
+
+[node name="ColorRect" type="TextureRect" parent="." unique_id=1384348085]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_o0db6")
+
+[node name="Panel" type="Panel" parent="." unique_id=1225057535]
+custom_minimum_size = Vector2(512, 512)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -256.0
+offset_right = 256.0
+offset_bottom = 256.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_utgyo")
+
+[node name="stars" type="HBoxContainer" parent="." unique_id=1077463920]
+custom_minimum_size = Vector2(108, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3
+anchor_top = 0.125
+anchor_right = 0.70000005
+anchor_bottom = 0.16700001
+offset_right = -6.1035156e-05
+offset_bottom = -0.25601196
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="0" type="TextureRect" parent="stars" unique_id=1924767115]
+visible = false
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+
+[node name="Polygon2D" type="Polygon2D" parent="stars/0" unique_id=207283056]
+position = Vector2(16, 8)
+color = Color(1, 1, 0, 1)
+polygon = PackedVector2Array(-8, 0, 0, -16, 8, 0, 24, 0, 8, 8, 16, 24, 0, 16, -16, 24, -8, 8, -24, 0)
+
+[node name="1" type="TextureRect" parent="stars" unique_id=574962430]
+visible = false
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+
+[node name="Polygon2D" type="Polygon2D" parent="stars/1" unique_id=1597339377]
+position = Vector2(16, 8)
+color = Color(1, 1, 0, 1)
+polygon = PackedVector2Array(-8, 0, 0, -16, 8, 0, 24, 0, 8, 8, 16, 24, 0, 16, -16, 24, -8, 8, -24, 0)
+
+[node name="2" type="TextureRect" parent="stars" unique_id=1146384291]
+visible = false
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+
+[node name="Polygon2D" type="Polygon2D" parent="stars/2" unique_id=1343445400]
+position = Vector2(16, 8)
+color = Color(1, 1, 0, 1)
+polygon = PackedVector2Array(-8, 0, 0, -16, 8, 0, 24, 0, 8, 8, 16, 24, 0, 16, -16, 24, -8, 8, -24, 0)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1452174700]
+custom_minimum_size = Vector2(512, 512)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -256.0
+offset_right = 256.0
+offset_bottom = 256.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="title" type="Label" parent="VBoxContainer" unique_id=127318579]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Golnet"
+horizontal_alignment = 1
+
+[node name="mainPanel" type="MarginContainer" parent="VBoxContainer" unique_id=1310226855]
+custom_minimum_size = Vector2(400, 400)
+layout_mode = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 25
+
+[node name="buttons" type="VBoxContainer" parent="VBoxContainer/mainPanel" unique_id=1298456548]
+layout_mode = 2
+alignment = 1
+
+[node name="lvlSelect" type="Button" parent="VBoxContainer/mainPanel/buttons" unique_id=1884297597]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_8kx52")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8be4d")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8be4d")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_8be4d")
+text = "Level Select"
+
+[node name="credits" type="Button" parent="VBoxContainer/mainPanel/buttons" unique_id=2051480353]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_8kx52")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8be4d")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8be4d")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_8be4d")
+text = "Credits"
+
+[node name="levelSelectPanel" type="FlowContainer" parent="VBoxContainer/mainPanel" unique_id=1986140793]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+last_wrap_alignment = 2
+
+[node name="credits" type="Panel" parent="VBoxContainer/mainPanel" unique_id=497878198]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1ep5l")
+
+[node name="Label" type="Label" parent="VBoxContainer/mainPanel/credits" unique_id=1215278628]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -97.5
+offset_right = 127.0
+offset_bottom = 81.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Sound, art and programming by: 
+NuHazd
+
+Made for the Spring 2026
+Ultimate Game Jam."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="buttonContainer" type="MarginContainer" parent="VBoxContainer/mainPanel" unique_id=1190091519]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 256
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 32
+
+[node name="back" type="Button" parent="VBoxContainer/mainPanel/buttonContainer" unique_id=808049126]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_pr0b3")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_j4tit")
+theme_override_styles/hover = SubResource("StyleBoxFlat_j4tit")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_j4tit")
+text = "BACK"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1224630801]
+libraries/ = SubResource("AnimationLibrary_h8tn6")
+autoplay = &"text"
+
+[node name="buttonHover" type="AudioStreamPlayer" parent="." unique_id=2053485317]
+stream = ExtResource("2_8be4d")
+volume_db = -10.0
+
+[node name="levelSelected" type="AudioStreamPlayer" parent="." unique_id=705003326]
+stream = ExtResource("3_j4tit")
+volume_db = -5.0
+
+[node name="buttonPressed" type="AudioStreamPlayer" parent="." unique_id=105321703]
+stream = ExtResource("3_pr0b3")
+volume_db = -10.0
+
+[connection signal="mouse_entered" from="VBoxContainer/mainPanel/buttons/lvlSelect" to="." method="_on_lvl_select_focus_entered"]
+[connection signal="pressed" from="VBoxContainer/mainPanel/buttons/lvlSelect" to="." method="_on_lvl_select_pressed"]
+[connection signal="mouse_entered" from="VBoxContainer/mainPanel/buttons/credits" to="." method="_on_lvl_select_focus_entered"]
+[connection signal="pressed" from="VBoxContainer/mainPanel/buttons/credits" to="." method="_on_credits_pressed"]
+[connection signal="mouse_entered" from="VBoxContainer/mainPanel/buttonContainer/back" to="." method="_on_lvl_select_focus_entered"]
+[connection signal="pressed" from="VBoxContainer/mainPanel/buttonContainer/back" to="." method="_on_back_pressed"]

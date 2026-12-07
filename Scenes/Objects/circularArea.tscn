@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://cumjibt4ahxg8"]
+
+[ext_resource type="Script" uid="uid://bgrj22q5phjyn" path="res://Scripts/circularArea.gd" id="1_jmpk8"]
+[ext_resource type="PackedScene" uid="uid://cplb67h0ux8pm" path="res://Scenes/colorComponent.tscn" id="2_tiu63"]
+[ext_resource type="Texture2D" uid="uid://bmbckansudk2h" path="res://Assets/Sprites/whiteCircle.png" id="3_fwtrt"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vtu8q"]
+radius = 31.257
+
+[node name="CircularArea" type="Area2D" unique_id=722962836]
+modulate = Color(1, 1, 1, 0.47058824)
+collision_layer = 0
+gravity_point = true
+gravity_point_center = Vector2(0, 0)
+gravity_direction = Vector2(0, 0)
+script = ExtResource("1_jmpk8")
+
+[node name="ColorComponent" parent="." unique_id=1298953058 node_paths=PackedStringArray("spriteToModulate") instance=ExtResource("2_tiu63")]
+spriteToModulate = NodePath("../rim")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="ColorComponent" unique_id=1953239656]
+shape = SubResource("CircleShape2D_vtu8q")
+debug_color = Color(1, 0.79686815, 0.80784094, 0.41960785)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=837840937]
+shape = SubResource("CircleShape2D_vtu8q")
+debug_color = Color(1, 0.84705883, 0, 0.41960785)
+
+[node name="rim" type="Sprite2D" parent="." unique_id=1586134015]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_fwtrt")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

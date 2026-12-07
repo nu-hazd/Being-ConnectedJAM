@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SaveData" format=3 uid="uid://chebkaol00ls4"]
+
+[ext_resource type="Script" uid="uid://cj26ponwww2f5" path="res://Resources/saveData.gd" id="1_lws8h"]
+
+[resource]
+script = ExtResource("1_lws8h")
+coins = 3
+levelData = Dictionary[int, Array]({
+0: [0, true, true],
+1: [0, true, true],
+2: [2, true, false],
+3: [0, true, true],
+4: [0, false, false],
+5: [4, false, false],
+6: [0, false, false],
+7: [0, false, false]
+})
+storyLevel = 3
+metadata/_custom_type_script = "uid://cj26ponwww2f5"

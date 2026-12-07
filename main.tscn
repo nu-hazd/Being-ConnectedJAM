@@ -1,15 +1,221 @@
 [gd_scene format=3 uid="uid://c568cybmetlj3"]
 
 [ext_resource type="Script" uid="uid://d15oer2ckgw7r" path="res://main.gd" id="1_ig7tw"]
-[ext_resource type="PackedScene" uid="uid://cekye7tjpaara" path="res://Scenes/room.tscn" id="2_h2yge"]
 [ext_resource type="PackedScene" uid="uid://ngcedifjxt8v" path="res://Scenes/UI/mainMenu.tscn" id="3_1bvp3"]
+[ext_resource type="AudioStream" uid="uid://cbbcsm1o3n4qh" path="res://Assets/Audio/levelLose.wav" id="3_272bh"]
+[ext_resource type="AudioStream" uid="uid://bwqm0awpovrxs" path="res://Assets/Audio/puzzleGroove.mp3" id="3_h2yge"]
+[ext_resource type="AudioStream" uid="uid://bgpn34gt1jf0u" path="res://Assets/Audio/bottunHover.wav" id="3_lquwl"]
+[ext_resource type="AudioStream" uid="uid://iy1wbyoc0quj" path="res://Assets/Audio/levelWin.wav" id="4_5vw27"]
+[ext_resource type="AudioStream" uid="uid://bkh0ls08h0eq3" path="res://Assets/Audio/buttonPress.wav" id="4_7mycd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0xm2m"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h2yge"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1bvp3"]
+bg_color = Color(0.3390949, 0.3390949, 0.3390949, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lquwl"]
+bg_color = Color(0.3372549, 0.3372549, 0.3372549, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Animation" id="Animation_0xm2m"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("bg:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_lquwl"]
+resource_name = "scale"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("bg:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.93333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.05, 1.05)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7mycd"]
+_data = {
+&"RESET": SubResource("Animation_0xm2m"),
+&"scale": SubResource("Animation_lquwl")
+}
+
+[sub_resource type="Animation" id="Animation_272bh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("bg:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("other:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_5vw27"]
+resource_name = "showScreen"
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("bg:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.5, 0.1), Vector2(1, 0.1), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("other:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("screenAnim")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"scale", -1, 1.0, false],
+"method": &"play"
+}]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kek77"]
+_data = {
+&"RESET": SubResource("Animation_272bh"),
+&"showScreen": SubResource("Animation_5vw27")
+}
+
+[sub_resource type="Animation" id="Animation_h2yge"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_1bvp3"]
+resource_name = "fade"
+step = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lquwl"]
+_data = {
+&"RESET": SubResource("Animation_h2yge"),
+&"fade": SubResource("Animation_1bvp3")
+}
 
 [node name="Main" type="Node" unique_id=550800944]
 script = ExtResource("1_ig7tw")
 
 [node name="2D" type="Node2D" parent="." unique_id=1257179535]
-
-[node name="room" parent="2D" unique_id=2145676655 instance=ExtResource("2_h2yge")]
 
 [node name="UI" type="Control" parent="." unique_id=1601897948]
 layout_mode = 3
@@ -20,4 +226,144 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="MainMenu" parent="UI" unique_id=1834615682 instance=ExtResource("3_1bvp3")]
+visible = false
 layout_mode = 1
+
+[node name="LevelResult" type="Control" parent="UI" unique_id=1041044956]
+visible = false
+custom_minimum_size = Vector2(700, 500)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="bg" type="Panel" parent="UI/LevelResult" unique_id=523424719]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1e-05, 1)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_styles/panel = SubResource("StyleBoxFlat_0xm2m")
+
+[node name="other" type="Control" parent="UI/LevelResult" unique_id=1240436712]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="cleared" type="Label" parent="UI/LevelResult/other" unique_id=913051443]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.272
+anchor_right = 0.5
+anchor_bottom = 0.272
+offset_left = -237.5
+offset_right = 237.5
+offset_bottom = 88.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_font_sizes/font_size = 48
+text = "CONNECTION ESTABLISHED"
+horizontal_alignment = 1
+
+[node name="failed" type="Label" parent="UI/LevelResult/other" unique_id=702995698]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.272
+anchor_right = 0.5
+anchor_bottom = 0.272
+offset_left = -205.5
+offset_right = 205.5
+offset_bottom = 88.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 48
+text = "CONNECTION FAILED"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="CenterContainer" type="CenterContainer" parent="UI/LevelResult/other" unique_id=1447632946]
+custom_minimum_size = Vector2(0, 256)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -256.0
+offset_right = 200.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="VBoxContainer" type="HBoxContainer" parent="UI/LevelResult/other/CenterContainer" unique_id=701167168]
+custom_minimum_size = Vector2(400, 64)
+layout_mode = 2
+alignment = 1
+
+[node name="retry" type="Button" parent="UI/LevelResult/other/CenterContainer/VBoxContainer" unique_id=1858189946]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_h2yge")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_1bvp3")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1bvp3")
+text = "PLAY AGAIN"
+
+[node name="exit" type="Button" parent="UI/LevelResult/other/CenterContainer/VBoxContainer" unique_id=56730526]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_h2yge")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_lquwl")
+theme_override_styles/hover = SubResource("StyleBoxFlat_lquwl")
+text = "EXIT"
+
+[node name="screenAnim" type="AnimationPlayer" parent="UI/LevelResult" unique_id=399216379]
+libraries/ = SubResource("AnimationLibrary_7mycd")
+
+[node name="levelOver" type="AnimationPlayer" parent="UI/LevelResult" unique_id=1026942367]
+libraries/ = SubResource("AnimationLibrary_kek77")
+
+[node name="lose" type="AudioStreamPlayer" parent="UI/LevelResult" unique_id=805081015]
+stream = ExtResource("3_272bh")
+
+[node name="win" type="AudioStreamPlayer" parent="UI/LevelResult" unique_id=1810070271]
+stream = ExtResource("4_5vw27")
+
+[node name="buttonHover" type="AudioStreamPlayer" parent="UI/LevelResult" unique_id=415745235]
+stream = ExtResource("3_lquwl")
+volume_db = -10.0
+
+[node name="buttonPressed" type="AudioStreamPlayer" parent="UI/LevelResult" unique_id=1851371255]
+stream = ExtResource("4_7mycd")
+volume_db = -10.0
+
+[node name="blackScreen" type="CanvasModulate" parent="UI" unique_id=1208091168]
+
+[node name="fade" type="AnimationPlayer" parent="UI/blackScreen" unique_id=721680998]
+libraries/ = SubResource("AnimationLibrary_lquwl")
+
+[node name="music" type="AudioStreamPlayer" parent="." unique_id=1919775910]
+stream = ExtResource("3_h2yge")
+volume_db = -5.0
+autoplay = true
+
+[connection signal="mouse_entered" from="UI/LevelResult/other/CenterContainer/VBoxContainer/retry" to="." method="_on_retry_mouse_entered"]
+[connection signal="pressed" from="UI/LevelResult/other/CenterContainer/VBoxContainer/retry" to="." method="_on_retry_pressed"]
+[connection signal="mouse_entered" from="UI/LevelResult/other/CenterContainer/VBoxContainer/exit" to="." method="_on_retry_mouse_entered"]
+[connection signal="pressed" from="UI/LevelResult/other/CenterContainer/VBoxContainer/exit" to="." method="_on_exit_pressed"]

@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://dl4i4rxo4kgh2"]
+
+[ext_resource type="Script" uid="uid://cshj3sg22dnce" path="res://Scripts/colorSwitch.gd" id="1_8jg23"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8jg23"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8jg23"]
+size = Vector2(32, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x3apt"]
+size = Vector2(64, 128)
+
+[sub_resource type="Animation" id="Animation_vsq76"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Line2D:default_color:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Line2D:width")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [10.0]
+}
+
+[sub_resource type="Animation" id="Animation_rljva"]
+resource_name = "standby"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Line2D:default_color:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.75, 0.25]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Line2D:width")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [5.0, 7.5]
+}
+
+[sub_resource type="Animation" id="Animation_ihjts"]
+resource_name = "toggle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Line2D:default_color:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Line2D:width")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 25.0, 7.5]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("anims")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"standby", -1, 1.0, false],
+"method": &"play"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ys2ya"]
+_data = {
+&"RESET": SubResource("Animation_vsq76"),
+&"standby": SubResource("Animation_rljva"),
+&"toggle": SubResource("Animation_ihjts")
+}
+
+[node name="ColorSwitch" type="StaticBody2D" unique_id=558286459]
+collision_mask = 0
+physics_material_override = SubResource("PhysicsMaterial_8jg23")
+script = ExtResource("1_8jg23")
+
+[node name="contactArea" type="Area2D" parent="." unique_id=225693754]
+position = Vector2(64, 0)
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="contactArea" unique_id=323620276]
+position = Vector2(16, 0)
+shape = SubResource("RectangleShape2D_8jg23")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1040632545]
+position = Vector2(32, 0)
+shape = SubResource("RectangleShape2D_x3apt")
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1660587493]
+points = PackedVector2Array(80, 0, 256, 0)
+default_color = Color(0.23529412, 0, 0.20392157, 1)
+
+[node name="base" type="Polygon2D" parent="." unique_id=1287506602]
+color = Color(0.24840015, 0.24840018, 0.24840015, 1)
+polygon = PackedVector2Array(0, 64, 0, -64, 64, -64, 64, 64)
+
+[node name="button" type="Polygon2D" parent="." unique_id=1800975250]
+color = Color(0.66747737, 0.068066895, 0.47059602, 1)
+polygon = PackedVector2Array(64, -32, 96, -32, 96, 32, 64, 32)
+
+[node name="anims" type="AnimationPlayer" parent="." unique_id=673522839]
+libraries/ = SubResource("AnimationLibrary_ys2ya")
+
+[connection signal="body_entered" from="contactArea" to="." method="_on_contact_area_body_entered"]
